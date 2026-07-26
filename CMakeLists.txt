@@ -23,9 +23,15 @@ target_include_directories(defer INTERFACE
 target_compile_features(defer INTERFACE cxx_std_11)
 
 option(DEFER_BUILD_EXAMPLES "Build defer examples" ${DEFER_IS_TOP_LEVEL})
+option(DEFER_BUILD_TESTS "Build defer tests" ${DEFER_IS_TOP_LEVEL})
 
 if(DEFER_BUILD_EXAMPLES)
   add_subdirectory(examples)
+endif()
+
+if(DEFER_BUILD_TESTS)
+  enable_testing()
+  add_subdirectory(tests)
 endif()
 
 include(GNUInstallDirs)

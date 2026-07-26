@@ -61,3 +61,15 @@ cmake -S . -B build
 cmake --build build
 ./build/examples/defer_example
 ```
+
+## Running the tests
+
+The test suite uses [Catch2](https://github.com/catchorg/Catch2) (fetched
+automatically via `FetchContent`) and runs on every pull request and on
+every push to `main` via GitHub Actions.
+
+```bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
