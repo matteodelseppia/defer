@@ -7,12 +7,17 @@ namespace dts {
 template <typename T>
 class defer {
 public:
-  explicit defer(T&& lambda_) : lambda(std::forward<T>(lambda_)) {}
+  explicit defer(T&& lambda_) : lambda(std::forward<T>(lambda_)), active(true) {}
+  defer(defer&& other) : lambda(std::move(other.lambda)), active(other.active) {
+    other.active = false;
+  }
   defer(const defer&) = delete;
   defer& operator=(const defer&) = delete;
-  ~defer() { lambda(); }
+  defer& operator=(defer&&) = delete;
+  ~defer() { if (active) lambda(); }
 private:
   T lambda;
+  bool active;
 };
 
 template <typename T>

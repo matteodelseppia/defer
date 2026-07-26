@@ -2,6 +2,7 @@
 #include <catch2/catch.hpp>
 
 #include <stdexcept>
+#include <utility>
 #include <vector>
 
 #include "defer/defer.hpp"
@@ -40,6 +41,15 @@ TEST_CASE("multiple defers run in reverse declaration order") {
     auto d3 = dts::make_defer([&]() { order.push_back(3); });
   }
   REQUIRE(order == std::vector<int>{3, 2, 1});
+}
+
+TEST_CASE("moving a defer transfers ownership without double execution") {
+  int count = 0;
+  {
+    auto d1 = dts::make_defer([&]() { ++count; });
+    auto d2 = std::move(d1);
+  }
+  REQUIRE(count == 1);
 }
 
 TEST_CASE("defer runs even when the scope exits via an exception") {
